@@ -3,6 +3,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -47,8 +48,8 @@ Item {
   readonly property bool showPasswordCursor: inputEnabled && !authenticatingPassword && failureMessage.length === 0
   readonly property bool errorState: failureMessage.length > 0
   readonly property var inputBorderSpec: errorState
-    ? Border.surfaceSpec("lock", "border-error", Color.lock.borderError, root.outlineThickness, "border-alpha")
-    : Border.surfaceSpec("lock", "border-active", Color.lock.borderActive, root.outlineThickness, "border-alpha")
+    ? Border.surfaceSpec("lock", "border-error", Commons.Color.lock.borderError, root.outlineThickness, "border-alpha")
+    : Border.surfaceSpec("lock", "border-active", Commons.Color.lock.borderActive, root.outlineThickness, "border-alpha")
 
   signal submitPassword(string password)
   signal passwordTextEdited(string password)
@@ -100,7 +101,7 @@ Item {
 
   Rectangle {
     anchors.fill: parent
-    color: Color.background
+    color: Commons.Color.background
 
     Image {
       id: wallpaper
@@ -142,7 +143,7 @@ Item {
       Text {
         Layout.alignment: Qt.AlignHCenter
         text: Qt.formatDateTime(root.currentDate, "h:mm AP")
-        color: Color.lock.text
+        color: Commons.Color.lock.text
         font.family: Style.font.family
         font.pixelSize: Math.round(Style.font.heading * 3.2)
         font.bold: true
@@ -151,7 +152,7 @@ Item {
       Text {
         Layout.alignment: Qt.AlignHCenter
         text: Qt.formatDateTime(root.currentDate, "dddd, MMMM d")
-        color: Color.lock.placeholder || Qt.darker(Color.lock.text, 1.3)
+        color: Commons.Color.lock.placeholder || Qt.darker(Commons.Color.lock.text, 1.3)
         font.family: Style.font.family
         font.pixelSize: Math.round(Style.font.body * 1.15)
       }
@@ -162,7 +163,7 @@ Item {
       width: root.fieldWidth
       height: root.fieldHeight
       anchors.centerIn: parent
-      color: Color.lock.background
+      color: Commons.Color.lock.background
       borderSpec: root.inputBorderSpec
       radius: Style.cornerRadius
       clip: true
@@ -185,16 +186,16 @@ Item {
         echoMode: TextInput.Password
         passwordCharacter: "\u25CF"
         passwordMaskDelay: 0
-        color: Color.lock.text
-        selectionColor: Color.lock.selection
-        selectedTextColor: Color.lock.text
+        color: Commons.Color.lock.text
+        selectionColor: Commons.Color.lock.selection
+        selectedTextColor: Commons.Color.lock.text
         font.family: Style.font.family
         font.pixelSize: text.length > 0 ? Math.max(1, Math.floor(root.passwordDotFontSize * root.passwordDotScale)) : root.fieldFontSize
         font.letterSpacing: text.length > 0 ? root.passwordDotLetterSpacing * root.passwordDotScale : 0
         cursorVisible: activeFocus && root.showPasswordCursor && text.length > 0
         cursorDelegate: Rectangle {
           width: 2
-          color: Color.lock.text
+          color: Commons.Color.lock.text
           visible: passwordInput.cursorVisible
         }
 
@@ -225,7 +226,7 @@ Item {
         anchors.fill: passwordInput
         text: root.authenticatingPassword ? "Checking…" : (root.failureMessage.length > 0 ? root.failureMessage : root.placeholderText)
         visible: passwordInput.text.length === 0
-        color: root.authenticatingPassword ? Color.lock.text : (root.failureMessage.length > 0 ? Color.lock.textError : Color.lock.placeholder)
+        color: root.authenticatingPassword ? Commons.Color.lock.text : (root.failureMessage.length > 0 ? Commons.Color.lock.textError : Commons.Color.lock.placeholder)
         font.family: Style.font.family
         font.pixelSize: root.fieldFontSize
         font.italic: !root.authenticatingPassword && root.failureMessage.length > 0
@@ -245,7 +246,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: root.fingerprintConfigured
         text: "󰈷"
-        color: Color.lock.placeholder
+        color: Commons.Color.lock.placeholder
         font.family: Style.font.family
         font.pixelSize: Math.round(root.fieldFontSize * 1.1)
         horizontalAlignment: Text.AlignHCenter
@@ -265,8 +266,8 @@ Item {
         implicitWidth: shutdownLayout.implicitWidth + Style.space(24)
         implicitHeight: Style.space(38)
         radius: Style.cornerRadius
-        color: shutdownHover.hovered ? Color.lock.borderActive : Color.lock.background
-        border.color: shutdownHover.hovered ? Color.urgent : Color.lock.borderActive
+        color: shutdownHover.hovered ? Commons.Color.lock.borderActive : Commons.Color.lock.background
+        border.color: shutdownHover.hovered ? Commons.Color.urgent : Commons.Color.lock.borderActive
         border.width: 2
         opacity: shutdownHover.hovered ? 1.0 : 0.85
 
@@ -288,14 +289,14 @@ Item {
 
           Text {
             text: ""
-            color: shutdownHover.hovered ? Color.urgent : Color.lock.text
+            color: shutdownHover.hovered ? Commons.Color.urgent : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Math.round(Style.font.heading * 0.9)
           }
 
           Text {
             text: "Shutdown"
-            color: shutdownHover.hovered ? Color.urgent : Color.lock.text
+            color: shutdownHover.hovered ? Commons.Color.urgent : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             font.bold: true
@@ -308,8 +309,8 @@ Item {
         implicitWidth: sleepLayout.implicitWidth + Style.space(24)
         implicitHeight: Style.space(38)
         radius: Style.cornerRadius
-        color: sleepHover.hovered ? Color.lock.borderActive : Color.lock.background
-        border.color: sleepHover.hovered ? Color.accent : Color.lock.borderActive
+        color: sleepHover.hovered ? Commons.Color.lock.borderActive : Commons.Color.lock.background
+        border.color: sleepHover.hovered ? Commons.Color.accent : Commons.Color.lock.borderActive
         border.width: 2
         opacity: sleepHover.hovered ? 1.0 : 0.85
 
@@ -331,14 +332,14 @@ Item {
 
           Text {
             text: ""
-            color: sleepHover.hovered ? Color.accent : Color.lock.text
+            color: sleepHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Math.round(Style.font.heading * 0.9)
           }
 
           Text {
             text: "Sleep"
-            color: sleepHover.hovered ? Color.accent : Color.lock.text
+            color: sleepHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             font.bold: true
@@ -351,8 +352,8 @@ Item {
         implicitWidth: rebootLayout.implicitWidth + Style.space(24)
         implicitHeight: Style.space(38)
         radius: Style.cornerRadius
-        color: rebootHover.hovered ? Color.lock.borderActive : Color.lock.background
-        border.color: rebootHover.hovered ? Color.accent : Color.lock.borderActive
+        color: rebootHover.hovered ? Commons.Color.lock.borderActive : Commons.Color.lock.background
+        border.color: rebootHover.hovered ? Commons.Color.accent : Commons.Color.lock.borderActive
         border.width: 2
         opacity: rebootHover.hovered ? 1.0 : 0.85
 
@@ -374,14 +375,14 @@ Item {
 
           Text {
             text: ""
-            color: rebootHover.hovered ? Color.accent : Color.lock.text
+            color: rebootHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Math.round(Style.font.heading * 0.9)
           }
 
           Text {
             text: "Reboot"
-            color: rebootHover.hovered ? Color.accent : Color.lock.text
+            color: rebootHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             font.bold: true
