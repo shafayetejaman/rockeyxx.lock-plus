@@ -289,14 +289,14 @@ Item {
 
           Text {
             text: ""
-            color: shutdownHover.hovered ? Commons.Color.urgent : Commons.Color.lock.text
+            color: shutdownHover.hovered ? "black" : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Math.round(Style.font.heading * 0.9)
           }
 
           Text {
             text: "Shutdown"
-            color: shutdownHover.hovered ? Commons.Color.urgent : Commons.Color.lock.text
+            color: shutdownHover.hovered ? "black" : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             font.bold: true
@@ -332,14 +332,14 @@ Item {
 
           Text {
             text: ""
-            color: sleepHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
+            color: sleepHover.hovered ? "black" : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Math.round(Style.font.heading * 0.9)
           }
 
           Text {
             text: "Sleep"
-            color: sleepHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
+            color: sleepHover.hovered ? "black" : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             font.bold: true
@@ -375,14 +375,14 @@ Item {
 
           Text {
             text: ""
-            color: rebootHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
+            color: rebootHover.hovered ? "black" : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Math.round(Style.font.heading * 0.9)
           }
 
           Text {
             text: "Reboot"
-            color: rebootHover.hovered ? Commons.Color.accent : Commons.Color.lock.text
+            color: rebootHover.hovered ? "black" : Commons.Color.lock.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             font.bold: true
